@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReClayM</title>
+<meta name="claude:search" content="Company website for ReClayM LLC, an Arizona State University spinout that licenses low-temperature mineral activation technologies for low-clinker cement. Visitors read about mechanothermal activation and limestone-clay co-calcination, see temperature and supply charts, the licensing process, the team, and how to get in touch. Terracotta clay colour fields with a drawn process route from raw clay to reactive SCM.">
+<meta name="description" content="ReClayM develops and licenses mineral-processing technologies that turn abundant clays, limestone and waste sediments into high-performance supplementary cementitious materials at lower temperature and energy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b4432a'/%3E%3Crect x='6' y='19' width='20' height='5' fill='%23f6e9df'/%3E%3Crect x='6' y='12' width='20' height='5' fill='%23e8b49c'/%3E%3Ccircle cx='9' cy='8' r='2' fill='%23f6e9df'/%3E%3Ccircle cx='16' cy='7' r='2' fill='%23f6e9df'/%3E%3Ccircle cx='23' cy='9' r='2' fill='%23f6e9df'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;125,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but sober: a technical licensor speaking to cement producers
+   IDEA a lab specimen route: raw mineral in, reactive binder out, at lower heat
+   PICTURE the MTA process drawn as four stations on one route: feedstock, mill, mild heat, reactive SCM
+   COLOUR fired-clay red field, pure white ground, warm basalt ink, kaolin pink support, electric blue for the low-heat step
+   TYPE Archivo expanded 800 for display, Archivo for text
+   LAYOUT laptop: title and figures across the clay field, process route full width beneath; phone: title, route 2x2, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1c1715,#f3ece7);--soft:light-dark(#5f5550,#b9aea8);--line:light-dark(#e6ddd7,#352d2a);--panel:light-dark(#faf5f1,#1d1816);--clay:#b4432a;--clay2:#8a2f1b;--kaolin:#f2c8b6;--volt:light-dark(#2550e8,#7f9cff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3{font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.6vw,68px)}
+h2{font-size:clamp(28px,3.4vw,42px);max-width:22ch}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.lede{font-size:19px;color:var(--soft);max-width:62ch;margin-top:18px}
+.num{font-stretch:125%;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* hero */
+.hero{background:var(--clay);color:#fff;padding-top:0}
+.nav{display:flex;align-items:center;gap:28px;padding-block:22px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-stretch:125%;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+.nav a{text-decoration:none}
+.nav ul a{opacity:.9}
+.nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-block;background:#fff;color:var(--clay2);font-weight:600;text-decoration:none;padding:12px 22px;border-radius:999px;border:2px solid #fff;white-space:nowrap}
+.btn:hover{background:transparent;color:#fff}
+.btn.ghost{background:transparent;color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--clay2)}
+.head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;padding-top:clamp(24px,4vw,56px)}
+.head .lede{color:#fbe6dc}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #ffffff55}
+.figs div{padding:16px 14px 16px 0;border-bottom:1px solid #ffffff55}
+.figs .num{font-size:clamp(30px,3.4vw,44px);display:block}
+.figs span{font-size:15px;color:#fbe6dc;display:block;line-height:1.35}
+.route{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;background:var(--clay2);border-radius:18px;padding:28px 20px 24px}
+.route::before{content:"";position:absolute;left:12%;right:12%;top:118px;height:4px;background:repeating-linear-gradient(90deg,#f2c8b6 0 14px,transparent 14px 24px)}
+.stn{position:relative;text-align:center;padding-inline:10px}
+.stn svg{width:100%;max-width:200px;height:170px;display:block;margin:0 auto}
+.stn b{display:block;font-size:17px;margin-top:6px}
+.stn small{display:block;font-size:14px;color:#f6d6c8;line-height:1.4;margin-top:4px}
+.balls{transform-origin:100px 92px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.balls{animation:none}html{scroll-behavior:auto}}
+
+/* problem */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.facts div{padding:18px 16px 18px 0;border-bottom:1px solid var(--line)}
+.facts .num{font-size:clamp(24px,3vw,30px);color:var(--clay);display:block}
+.facts span{font-size:15px;color:var(--soft);line-height:1.4;display:block}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.chart h3{font-size:19px;margin-bottom:6px}
+.chart .cap{font-size:14px;color:var(--soft);margin-bottom:18px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding-block:9px;font-size:15px}
+.track{height:22px;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:4px;position:relative;overflow:hidden}
+.bar{position:absolute;top:0;bottom:0;left:0;background:var(--soft);border-radius:4px}
+.bar.hot{background:var(--clay)}
+.bar.volt{background:var(--volt)}
+.bar.range{background:color-mix(in srgb,var(--clay) 45%,transparent)}
+.row .num{font-size:16px;letter-spacing:0;font-stretch:100%;font-weight:600;text-align:right}
+.axis{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:12px;font-size:13px;color:var(--soft)}
+.axis div{display:flex;justify-content:space-between}
+.axis i{visibility:hidden;font-style:normal;font-weight:600}
+.src{font-size:13px;color:var(--soft);margin-top:14px}
+
+/* technology */
+.tech{background:var(--panel);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.card p{color:var(--soft)}
+.card ul{margin:4px 0 0;padding-left:20px;display:grid;gap:8px}
+.card li::marker{color:var(--clay)}
+.tag{align-self:flex-start;font-size:14px;font-weight:600;color:var(--clay);background:color-mix(in srgb,var(--clay) 12%,transparent);padding:4px 12px;border-radius:999px}
+.lattice{width:100%;height:130px;display:block}
+.tempchart{margin-top:24px}
+.note{margin-top:26px;font-size:17px}
+
+/* tools, grid lists */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.grid4 div{padding:20px 20px 4px 0}
+.grid4 h3{font-size:18px;margin-bottom:8px}
+.grid4 p{font-size:15.5px;color:var(--soft)}
+.lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.lists h3{font-size:18px;padding-bottom:10px;border-bottom:2px solid var(--clay);margin-bottom:6px}
+.lists ul{list-style:none;margin:0;padding:0}
+.lists li{padding:10px 0;border-bottom:1px solid var(--line)}
+.lists li small{display:block;color:var(--soft);font-size:14px}
+
+/* engagement */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;counter-reset:s}
+.step{border-top:4px solid var(--clay);padding-top:18px}
+.step:nth-child(2){border-color:color-mix(in srgb,var(--clay) 65%,var(--bg))}
+.step:nth-child(3){border-color:color-mix(in srgb,var(--clay) 35%,var(--bg))}
+.step h3{margin-bottom:10px}
+.step p{color:var(--soft);font-size:16px}
+.oem{margin-top:34px;padding:22px 26px;border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.oem p{color:var(--soft)}
+.oem b{color:var(--ink)}
+
+/* proof strip */
+.proof{background:var(--ink);color:var(--bg)}
+.proof .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.proof .num{font-size:clamp(24px,2.6vw,34px);color:var(--kaolin);display:block;white-space:normal;overflow-wrap:anywhere}
+.proof span{font-size:15px;opacity:.82;display:block;line-height:1.4;margin-top:6px}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.person{border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.mono{width:64px;height:64px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font-stretch:125%;font-weight:800;font-size:22px}
+.person .role{color:var(--clay);font-weight:600;font-size:15px}
+.person p{color:var(--soft);font-size:15.5px}
+
+/* contact + footer */
+.contact{background:var(--clay);color:#fff}
+.contact .split{align-items:center}
+.contact .lede{color:#fbe6dc}
+.contact .box{background:var(--clay2);border-radius:16px;padding:28px;display:grid;gap:16px}
+.contact .box p{color:#fbe6dc;font-size:16px}
+.contact .box a.mail{font-size:clamp(19px,2.2vw,24px);font-weight:600;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-between}
+footer .band{padding-block:28px}
+
+@media (max-width:900px){
+.head,.split{grid-template-columns:minmax(0,1fr)}
+.grid4,.proof .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lists,.team,.steps{grid-template-columns:minmax(0,1fr)}
+.team{grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+}
+@media (max-width:720px){
+.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+.route::before{display:none}
+.two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+.nav ul{display:none}
+.nav .btn{margin-left:auto;padding:9px 16px}
+.stn svg{height:130px}
+.row,.axis{grid-template-columns:6.6em minmax(0,1fr) auto;font-size:14px}
+.grid4{grid-template-columns:minmax(0,1fr)}
+.oem{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+ <div class="wrap">
+  <nav class="nav" aria-label="Main">
+   <a class="logo" href="#top" id="top">
+    <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fff"/><rect x="6" y="19" width="20" height="5" fill="#8a2f1b"/><rect x="6" y="12" width="20" height="5" fill="#d27a5e"/><circle cx="9" cy="8" r="2" fill="#b4432a"/><circle cx="16" cy="6.5" r="2" fill="#b4432a"/><circle cx="23" cy="8.5" r="2" fill="#b4432a"/></svg>
+    ReClayM
+   </a>
+   <ul>
+    <li><a href="#technology">Technology</a></li>
+    <li><a href="#markets">Markets</a></li>
+    <li><a href="#partner">Work with us</a></li>
+    <li><a href="#team">Team</a></li>
+   </ul>
+   <a class="btn" href="#contact">Contact</a>
+  </nav>
+
+  <div class="head">
+   <div>
+    <h1>Reactive cement materials from local minerals, at lower heat.</h1>
+    <p class="lede">ReClayM develops and licenses mineral-processing technologies that turn abundant clays, limestone and waste sediments into high-performance supplementary cementitious materials (SCMs), at substantially lower temperature, time and energy than conventional processing.</p>
+    <div class="ctas"><a class="btn" href="#partner">Test your feedstock</a><a class="btn ghost" href="#technology">How it works</a></div>
+   </div>
+   <div class="figs">
+    <div><b class="num">&lt;500°C</b><span>clay activation temperature with MTA</span></div>
+    <div><b class="num">~30%</b><span>below conventional calcination temperature</span></div>
+    <div><b class="num">≥25%</b><span>more reactive than clay activated by milling alone</span></div>
+    <div><b class="num">&lt;50%</b><span>clinker in blended cements, without losing strength</span></div>
+   </div>
+  </div>
+
+  <div class="route" role="img" aria-label="Mechanothermal activation route: raw feedstock is milled, given a mild heat step below 500°C, and becomes a reactive SCM">
+   <div class="stn">
+    <svg viewBox="0 0 200 170" aria-hidden="true">
+     <ellipse cx="100" cy="150" rx="88" ry="8" fill="#00000033"/>
+     <clipPath id="pile"><path d="M14 150 C40 92 70 52 104 50 C140 48 168 100 188 150Z"/></clipPath>
+     <g clip-path="url(#pile)">
+      <rect x="0" y="40" width="200" height="40" fill="#f2c8b6"/>
+      <rect x="0" y="80" width="200" height="26" fill="#d98466"/>
+      <rect x="0" y="106" width="200" height="22" fill="#e9dccf"/>
+      <rect x="0" y="128" width="200" height="30" fill="#6e4a3c"/>
+      <path d="M104 40 L200 40 L200 160 L150 160Z" fill="#00000022"/>
+     </g>
+     <path d="M30 118 C60 112 90 122 120 114 C150 108 170 118 184 116" stroke="#ffffff66" stroke-width="2" fill="none"/>
+    </svg>
+    <b>Feedstock</b>
+    <small>Clay, limestone, dredged sediment or waste piles</small>
+   </div>
+   <div class="stn">
+    <svg viewBox="0 0 200 170" aria-hidden="true">
+     <ellipse cx="100" cy="152" rx="80" ry="7" fill="#00000033"/>
+     <rect x="38" y="124" width="12" height="28" fill="#5a2416"/><rect x="150" y="124" width="12" height="28" fill="#5a2416"/>
+     <circle cx="100" cy="92" r="58" fill="#e9dccf"/>
+     <path d="M100 34 A58 58 0 0 1 100 150Z" fill="#00000018"/>
+     <circle cx="100" cy="92" r="46" fill="#5a2416"/>
+     <g class="balls">
+      <circle cx="100" cy="58" r="11" fill="#f2c8b6"/><circle cx="128" cy="76" r="9" fill="#e9dccf"/><circle cx="126" cy="110" r="12" fill="#f2c8b6"/>
+      <circle cx="94" cy="124" r="9" fill="#e9dccf"/><circle cx="70" cy="104" r="11" fill="#f2c8b6"/><circle cx="74" cy="72" r="8" fill="#e9dccf"/><circle cx="102" cy="92" r="7" fill="#d98466"/>
+     </g>
+     <circle cx="100" cy="92" r="58" fill="none" stroke="#ffffff55" stroke-width="2"/>
+    </svg>
+    <b>High-energy milling</b>
+    <small>Introduces structural disorder and defects</small>
+   </div>
+   <div class="stn">
+    <svg viewBox="0 0 200 170" aria-hidden="true">
+     <ellipse cx="100" cy="152" rx="80" ry="7" fill="#00000033"/>
+     <rect x="30" y="44" width="140" height="106" rx="10" fill="#e9dccf"/>
+     <rect x="100" y="44" width="70" height="106" rx="10" fill="#00000014"/>
+     <rect x="44" y="58" width="112" height="62" rx="6" fill="#2a1410"/>
+     <path d="M52 100 l10 -28 l10 28 l10 -28 l10 28 l10 -28 l10 28 l10 -28 l10 28 l10 -28" stroke="#ffb27a" stroke-width="5" fill="none" stroke-linejoin="round"/>
+     <path d="M52 100 l10 -28 l10 28 l10 -28 l10 28 l10 -28 l10 28 l10 -28 l10 28 l10 -28" stroke="#fff3c8" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+     <circle cx="60" cy="136" r="6" fill="#7f9cff"/><rect x="76" y="132" width="44" height="8" rx="4" fill="#c9b8aa"/>
+     <path d="M100 8 l-12 22 h10 l-6 16 l18 -24 h-10 l6 -14z" fill="#9fb4ff"/>
+    </svg>
+    <b>Mild heat, below 500°C</b>
+    <small>Short treatment that can run on electricity</small>
+   </div>
+   <div class="stn">
+    <svg viewBox="0 0 200 170" aria-hidden="true">
+     <ellipse cx="100" cy="152" rx="84" ry="7" fill="#00000033"/>
+     <path d="M66 46 h68 l10 104 h-88z" fill="#e9dccf"/>
+     <path d="M100 46 h34 l10 104 h-44z" fill="#00000014"/>
+     <path d="M66 46 l8 -10 h52 l8 10z" fill="#c9b8aa"/>
+     <rect x="74" y="78" width="52" height="34" rx="3" fill="#b4432a"/>
+     <rect x="82" y="88" width="36" height="4" fill="#fff"/><rect x="82" y="97" width="24" height="4" fill="#ffffffaa"/>
+     <path d="M120 150 C132 128 150 122 166 124 C180 126 188 140 192 150z" fill="#f2c8b6"/>
+     <path d="M8 150 C14 136 28 130 44 132 C56 134 62 142 64 150z" fill="#f2c8b6"/>
+    </svg>
+    <b>Reactive SCM</b>
+    <small>Replaces clinker in blended cement</small>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band" id="problem">
+ <div class="wrap split">
+  <div>
+   <h2>Cement needs more clinker substitutes than fly ash and slag can supply.</h2>
+   <p class="lede">Clinker forms at about 1,450°C, mostly on fossil-fuel heat. Producers have already moved to portland-limestone cement, now about 95% of U.S. blended cement supply. Deeper cuts depend on fly ash and slag, which vary by region and are shrinking as coal plants retire and steelmaking turns to electric-arc furnaces. Clays are the only SCM resource abundant enough to close the gap, yet conventional calcination still runs at 700 to 850°C in fossil-fired kilns, tuned deposit by deposit.</p>
+   <div class="facts">
+    <div><b class="num">3.8 bn t</b><span>cement produced worldwide each year</span></div>
+    <div><b class="num">7–8%</b><span>of global human CO₂ emissions</span></div>
+    <div><b class="num">~3.5 GJ/t</b><span>energy to make clinker</span></div>
+    <div><b class="num">~200 M yd³</b><span>of U.S. navigation dredged sediment a year, mostly landfilled</span></div>
+   </div>
+  </div>
+  <div class="chart">
+   <h3>The U.S. imported about 23 Mt of cement in 2025.</h3>
+   <p class="cap">U.S. cement, 2025, million metric tons</p>
+   <div id="usChart"></div>
+   <p class="src">Demand is rising with infrastructure and data-centre construction; about 21% of the cement going into that build-out is imported. Every 10 points of clinker replacement means roughly 11 Mt a year of SCM demand.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band tech" id="technology">
+ <div class="wrap">
+  <h2>Two licensable technologies, one aim: less heat for more reactivity.</h2>
+  <p class="lede">Both are validated at laboratory scale, protected by two U.S. provisional patent applications and grounded in peer-reviewed work in <i>Cement and Concrete Research</i>. Customers can license them separately or together.</p>
+  <div class="two">
+   <article class="card">
+    <span class="tag">Mechanothermal activation (MTA)</span>
+    <h3>Mill first, then finish with mild heat.</h3>
+    <svg class="lattice" id="lattice" viewBox="0 0 420 130" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ordered clay layers become disordered after milling, then reactive after mild heat"></svg>
+    <p>Controlled high-energy milling introduces structural disorder and defects into the precursor. A short, mild thermal step then completes activation. The process uses mechanical force and low heat, so it is ready for electrification.</p>
+    <ul>
+     <li>Kaolinitic clays activated below 500°C, in short durations</li>
+     <li>At least 25% more reactive than clays activated by milling alone</li>
+     <li>Markedly lower energy than thermal activation alone</li>
+    </ul>
+   </article>
+   <article class="card">
+    <span class="tag">Limestone–clay co-calcination</span>
+    <h3>Clay and limestone, activated together in one step.</h3>
+    <svg class="lattice" id="cocalc" viewBox="0 0 420 130" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Clay and limestone particles enter one thermal step and leave as a blended reactive material"></svg>
+    <p>Clay is activated together with limestone in a single energy-efficient thermal step, generating a controlled amount of reactive free lime. That lime accelerates clinker and secondary reactions and builds strength-giving hydrates in pastes, mortars and concrete.</p>
+    <ul>
+     <li>Suited to limestone calcined clay cement (LC3) production</li>
+     <li>Clinker content below 50%</li>
+     <li>Hydration, pore refinement and compressive strength maintained</li>
+    </ul>
+   </article>
+  </div>
+  <div class="chart tempchart">
+   <h3>MTA activates kaolinitic clay below 500°C, about 30% under conventional calcination.</h3>
+   <p class="cap">Peak process temperature, °C</p>
+   <div id="tempChart"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="models">
+ <div class="wrap">
+  <h2>Operating windows set by first principles, not trial and error.</h2>
+  <p class="lede">Every feedstock is different. ReClayM's in-house models match each one to the processing window that reaches target performance at the least energy, and carry laboratory results to industrial scale.</p>
+  <div class="grid4">
+   <div><h3>Milling energy model</h3><p>A kinematic model of the input energy delivered by the mill.</p></div>
+   <div><h3>Thermal kinetics</h3><p>Isoconversional kinetic analysis of the thermal step to fix time and temperature.</p></div>
+   <div><h3>AI-assisted design</h3><p>Process design that screens feedstocks and conditions quickly.</p></div>
+   <div><h3>Scale-up simulation</h3><p>Multiphysics calciner, digital-twin and discrete-element mill models.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band tech" id="markets">
+ <div class="wrap">
+  <h2>Built for the cement value chain, extensible beyond it.</h2>
+  <div class="lists">
+   <div><h3>Feedstocks we qualify</h3><ul>
+    <li>Kaolinitic and low-grade clays</li><li>Limestone</li><li>Dredged sediment<small>Turning a disposal cost into a resource</small></li><li>Mine and industrial waste piles</li></ul></div>
+   <div><h3>Who we work with</h3><ul>
+    <li>U.S. cement producers<small>Modernising plants and lowering clinker factor</small></li><li>SCM producers and suppliers</li><li>Civil contractors<small>Seeking domestic cement and clinker substitutes</small></li><li>Equipment makers (OEMs)</li></ul></div>
+   <div><h3>Where it goes next</h3><ul>
+    <li>Waste valorisation and circular economy</li><li>Metallurgy and metals processing</li><li>Critical-mineral extraction and beneficiation</li><li>Mining</li></ul></div>
+  </div>
+  <div class="grid4" style="grid-template-columns:repeat(auto-fit,minmax(15em,1fr))">
+   <div><h3>Milder, hybrid process</h3><p>Better energy efficiency, resource use and throughput than heat-only or milling-only routes.</p></div>
+   <div><h3>Many precursors</h3><p>Works across diverse mineral streams, including waste deposits, rather than one deposit type.</p></div>
+   <div><h3>Capital-light</h3><p>Fits new or retrofitted lines, with viable SCMs made from local resources.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="partner">
+ <div class="wrap">
+  <h2>From your feedstock to a licensed plant, in three steps.</h2>
+  <p class="lede">We sell on technical evidence. Each engagement starts with your own material and ends with conditions you can run.</p>
+  <div class="steps">
+   <div class="step"><h3>Feasibility study</h3><p>We test your clay, limestone, dredged sediment or waste and propose optimal operating windows, with model-based energy estimates benchmarked against your target performance. The fee is credited toward the pilot and licence.</p></div>
+   <div class="step"><h3>Co-development pilot</h3><p>We define process conditions and support a pilot on your line, documenting performance, energy and cost against your current route.</p></div>
+   <div class="step"><h3>Licence</h3><p>Plant, territory or field-of-use rights, with value-based terms scaled to plant capacity and tied to the cost you avoid.</p></div>
+  </div>
+  <div class="oem">
+   <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="var(--clay)"/><circle cx="26" cy="26" r="9" fill="none" stroke="#fff" stroke-width="4"/><g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M26 8v6M26 38v6M8 26h6M38 26h6M13 13l4 4M35 35l4 4M13 39l4-4M35 17l4-4"/></g></svg>
+   <p><b>Equipment makers and processing plants.</b> OEMs that build MTA into new or retrofitted lines can partner through field-of-use co-exclusivity, co-marketing and shared revenue on bundled projects.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band proof">
+ <div class="wrap grid">
+  <div><b class="num">2</b><span>U.S. provisional patent applications, utility filings in 2027</span></div>
+  <div><b class="num">ASU</b><span>Arizona State University spinout</span></div>
+  <div><b class="num">Peer-reviewed</b><span>in <i>Cement and Concrete Research</i></span></div>
+  <div><b class="num">Lab-validated</b><span>both technologies, moving toward first industrial pilots</span></div>
+ </div>
+</section>
+
+<section class="band" id="team">
+ <div class="wrap">
+  <h2>Materials science, process modelling and industry reach.</h2>
+  <div class="team">
+   <article class="person"><div class="mono" aria-hidden="true">OA</div><h3>Oluwadamilare Charles Adesina</h3><span class="role">Founder and CEO</span><p>Completing doctoral research at ASU on clay-mineral activation for cementitious applications, the basis of both technologies. Leads technology development and IP strategy.</p></article>
+   <article class="person"><div class="mono" aria-hidden="true">NN</div><h3>Dr. Narayanan Neithalath</h3><span class="role">Co-founder and co-inventor</span><p>Fulton Professor of Structural Materials at ASU and head of its Center for Carbon Efficient and Advanced Manufacturing of Materials and Structures (CAMMS). Fellow of the American Concrete Institute and recipient of the ASCE Walter L. Huber Civil Engineering Research Prize. Leads operations and business development.</p></article>
+   <article class="person"><div class="mono" aria-hidden="true">SV</div><h3>Sayee Srikarah Volaity</h3><span class="role">Chief Technology Officer</span><p>Doctoral researcher at ASU in numerical simulation of electrified thermal processes for cement production. Builds the multiphysics calciner, digital-twin and discrete-element mill models that bridge laboratory results to industrial scale.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap split">
+  <div>
+   <h2>Send us your feedstock question.</h2>
+   <p class="lede">Tell us what material you have, what you make and where. We will reply with how a feasibility study would work for your plant.</p>
+  </div>
+  <div class="box">
+   <p>Email</p>
+   <!-- EDIT THIS: replace both copies of the address below with your real company email -->
+   <a class="mail" href="mailto:info@reclaym.com">info@reclaym.com</a>
+   <p>ReClayM LLC · Arizona, United States</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="band"><div class="wrap">
+  <span>© <span id="yr">2026</span> ReClayM LLC. An Arizona State University spinout.</span>
+  <a href="#top">Back to top</a>
+ </div></div>
+</footer>
+
+<script>
+{
+const rows=(data,max,unit)=>data.map(d=>`<div class="row"><span>${d.l}</span><div class="track">${d.from!=null?`<div class="bar range" style="left:${d.from/max*100}%;width:${(d.v-d.from)/max*100}%"></div><div class="bar ${d.c||''}" style="width:${d.from/max*100}%"></div>`:`<div class="bar ${d.c||''}" style="width:${d.v/max*100}%"></div>`}</div><span class="num">${d.t}</span></div>`).join('');
+const axis=(ticks,max,w)=>`<div class="axis"><span></span><div>${ticks.map(t=>`<span>${t.toLocaleString()}</span>`).join('')}</div><i>${w}</i></div>`;
+
+const us=[{l:'Consumption',v:110,t:'110 Mt',c:'hot'},{l:'Production',v:84,t:'84 Mt'},{l:'Imports',v:23,t:'23 Mt',c:'volt'}];
+document.getElementById('usChart').innerHTML=rows(us,120)+axis([0,40,80,120],120,'110 Mt');
+
+const temp=[{l:'Clinker kiln',v:1450,t:'1,450°C',c:'hot'},{l:'Clay calcination',from:700,v:850,t:'700–850°C',c:'hot'},{l:'ReClayM MTA',v:500,t:'<500°C',c:'volt'}];
+document.getElementById('tempChart').innerHTML=rows(temp,1500)+axis([0,500,1000,1500],1500,'700–850°C');
+
+/* seeded scatter for the lattice drawings */
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const panel=(x0,kind)=>{let o='';for(let r=0;r<5;r++)for(let c=0;c<7;c++){let x=x0+12+c*14,y=22+r*18;
+ if(kind==='order'){o+=`<rect x="${x-5}" y="${y-2}" width="11" height="4" rx="1" fill="var(--soft)"/>`}
+ else{const a=(rnd()-.5)*90;x+=(rnd()-.5)*8;y+=(rnd()-.5)*8;o+=`<rect x="${x-5}" y="${y-2}" width="${6+rnd()*6}" height="4" rx="1" transform="rotate(${a.toFixed(0)} ${x} ${y})" fill="${kind==='hot'?'var(--clay)':'var(--soft)'}"/>`}}return o};
+const arrow=x=>`<path d="M${x} 58 h22 m-7 -6 l7 6 l-7 6" stroke="var(--ink)" stroke-width="2" fill="none"/>`;
+const lab=(x,t)=>`<text x="${x}" y="124" text-anchor="middle" font-size="14" fill="var(--soft)">${t}</text>`;
+document.getElementById('lattice').innerHTML=panel(0,'order')+arrow(112)+panel(146,'dis')+arrow(258)+panel(292,'hot')+lab(55,'Ordered clay')+lab(201,'Milled')+lab(347,'Reactive');
+
+let c='';for(let i=0;i<26;i++){const x=10+rnd()*95,y=14+rnd()*84;c+=i%3?`<circle cx="${x}" cy="${y}" r="${3+rnd()*4}" fill="var(--soft)"/>`:`<rect x="${x}" y="${y}" width="9" height="9" fill="var(--ink)" opacity=".75"/>`}
+let m='';for(let i=0;i<30;i++){const x=300+rnd()*105,y=14+rnd()*84;m+=i%3?`<circle cx="${x}" cy="${y}" r="${3+rnd()*4}" fill="var(--clay)"/>`:`<circle cx="${x}" cy="${y}" r="3" fill="var(--volt)"/>`}
+document.getElementById('cocalc').innerHTML=c+arrow(118)+`<rect x="152" y="22" width="116" height="72" rx="10" fill="color-mix(in srgb,var(--clay) 14%,transparent)" stroke="var(--clay)" stroke-width="2"/><text x="210" y="64" text-anchor="middle" font-size="14" font-weight="600" fill="var(--clay)">one heat step</text>`+arrow(274)+m+lab(57,'Clay + limestone')+lab(352,'Blend + free lime');
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
